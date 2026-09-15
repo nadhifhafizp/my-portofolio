@@ -91,7 +91,10 @@ export default function Home() {
       >
         <div className="relative flex items-center gap-4 md:gap-6 px-5 py-3 bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-xl border border-zinc-200 dark:border-white/10 rounded-full shadow-lg">
           
-          <span className="font-bold text-lg tracking-tight text-black dark:text-white">nadhif<span className="text-zinc-400 dark:text-zinc-600">.</span></span>
+          <div className="flex items-center gap-2.5">
+            <img src="/icon.svg" alt="Nadhif Logo" className="w-6 h-6 rounded-md shadow-xs" />
+            <span className="font-bold text-lg tracking-tight text-black dark:text-white">nadhif<span className="text-zinc-400 dark:text-zinc-600">.</span></span>
+          </div>
           
           {/* DESKTOP MENU (Hanya tampil di layar besar) */}
           <div className="hidden md:flex space-x-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">

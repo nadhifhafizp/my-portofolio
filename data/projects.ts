@@ -1,4 +1,14 @@
-export const projects = [
+export interface Project {
+  id: number;
+  title: string;
+  description: string;
+  techStack: string[];
+  category: 'Web Development' | 'Creative';
+  link: string;
+  image: string;
+}
+
+export const projects: Project[] = [
   {
     id: 1,
     title: 'Web AR Terapi Pegal Ringan',
@@ -6,7 +16,7 @@ export const projects = [
     techStack: ['Next.js', 'R3F', 'AR.js'],
     category: 'Web Development',
     link: 'https://anti-neck.vercel.app', 
-    image: '/web-ar.jpeg' // <-- Tambahkan baris ini
+    image: '/web-ar.jpeg'
   },
   {
     id: 2,
@@ -15,16 +25,16 @@ export const projects = [
     techStack: ['Next.js', 'Tailwind CSS'],
     category: 'Web Development',
     link: 'https://desa-sukalaksana-bekasi.vercel.app', 
-    image: '/web-desa.jpeg' // <-- Tambahkan baris ini
+    image: '/web-desa.jpeg'
   },
   {
     id: 3,
     title: 'Gridify - Bracket Esports Generator',
-    description: 'Platform  Pembuatan bracket turnamen esports yang interaktif dan mudah digunakan, memungkinkan pengguna untuk membuat dan mengelola turnamen dengan berbagai format seperti single elimination, double elimination, dan round-robin.',
+    description: 'Platform Pembuatan bracket turnamen esports yang interaktif dan mudah digunakan, memungkinkan pengguna untuk membuat dan mengelola turnamen dengan berbagai format seperti single elimination, double elimination, dan round-robin.',
     techStack: ['Next.js', 'Tailwind CSS'],
     category: 'Web Development',
     link: 'https://gridify-one.vercel.app/',
-    image: '/gridify.jpeg' // <-- Tambahkan baris ini
+    image: '/gridify.jpeg'
   },
   {
     id: 4,
@@ -33,7 +43,7 @@ export const projects = [
     techStack: ['CapCut', 'Video Editing'],
     category: 'Creative',
     link: 'https://www.tiktok.com/@podcastsantai/video/7361401233963289874',
-    image: '/video1.jpeg' // <-- Tambahkan baris ini
+    image: '/video1.jpeg'
   },
   {
     id: 5,
@@ -42,7 +52,7 @@ export const projects = [
     techStack: ['CapCut', 'Video Editing'],
     category: 'Creative',
     link: 'https://www.tiktok.com/@podcastsantai/video/7365472087311502598',
-    image: '/video2.jpeg' // <-- Tambahkan baris ini
+    image: '/video2.jpeg'
   },
   {
     id: 6,
@@ -51,6 +61,9 @@ export const projects = [
     techStack: ['CapCut', 'Video Editing'],
     category: 'Creative',
     link: 'https://www.tiktok.com/@podcastsantai/video/7361964284886174981',
-    image: '/video3.jpeg' // <-- Tambahkan baris ini
+    image: '/video3.jpeg'
   }
 ];
+
+export const webProjects = projects.filter(p => p.category === 'Web Development');
+export const videoProjects = projects.filter(p => p.category === 'Creative');

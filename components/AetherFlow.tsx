@@ -7,12 +7,7 @@ interface AetherFlowBackgroundProps {
   className?: string;
 }
 
-class Particle {
-  x: number; y: number; dx: number; dy: number; size: number;
-  constructor(x: number, y: number, dx: number, dy: number, size: number) {
-    this.x = x; this.y = y; this.dx = dx; this.dy = dy; this.size = size;
-  }
-}
+type Particle = { x: number; y: number; dx: number; dy: number; size: number };
 
 export default function AetherFlowBackground({ isDark = true, className = "" }: AetherFlowBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -68,7 +63,7 @@ export default function AetherFlowBackground({ isDark = true, className = "" }: 
         const y = Math.random() * (canvas.height - size * 2) + size;
         const dx = Math.random() * 0.3 - 0.15;
         const dy = Math.random() * 0.3 - 0.15;
-        particles.push(new Particle(x, y, dx, dy, size));
+        particles.push({ x, y, dx, dy, size });
       }
     };
 

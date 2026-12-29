@@ -1,28 +1,119 @@
 @import "tailwindcss";
 
-/* 1. AKTIFKAN BARIS INI UNTUK MANUAL DARK MODE */
-@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-script: var(--font-caveat), cursive;
 
-/* 2. Variabel dasar (opsional tapi bagus untuk struktur) */
+  --color-cream: #FAF6EE;
+  --color-ink: #18181B;
+  --color-ink-muted: #52525B;
+  --color-cobalt: #1D4ED8;
+  --color-cobalt-dark: #1E40AF;
+  --color-coral: #DC443E;
+  --color-pastel-lavender: #D3DAFB;
+  --color-pastel-lime: #D9F299;
+  --color-pastel-blush: #F6CFD6;
+  --color-pastel-sky: #CCE0FA;
+  --color-pastel-lilac: #DFCEF8;
+  --color-pastel-butter: #FDECA8;
+}
+
 :root {
-  --background: #fafafa; /* zinc-50 */
-  --foreground: #18181b; /* zinc-900 */
+  color-scheme: light;
 }
 
-/* Warna saat dark mode aktif */
-.dark {
-  --background: #050505; /* Hitam pekat */
-  --foreground: #fafafa; /* Putih bersih */
-}
-
-/* 3. Terapkan warna ke body */
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  background-color: #FAF6EE;
+  color: #18181B;
+  overflow-x: clip;
 }
 
-/* 4. Efek transisi default yang halus untuk perpindahan tema */
-html {
-  transition: background-color 0.3s ease, color 0.3s ease;
+/* Editorial sketchbook canvas: fine graph lines + cobalt dot intersections + warm pastel washes */
+.paper-canvas {
+  background-color: #FAF6EE;
+  background-image:
+    radial-gradient(rgba(29, 78, 216, 0.14) 1.25px, transparent 1.25px),
+    linear-gradient(to right, rgba(24, 24, 27, 0.048) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.048) 1px, transparent 1px),
+    radial-gradient(circle at 86% 7%, rgba(211, 218, 251, 0.58) 0%, transparent 40%),
+    radial-gradient(circle at 8% 34%, rgba(254, 240, 186, 0.56) 0%, transparent 38%),
+    radial-gradient(circle at 90% 62%, rgba(244, 201, 206, 0.45) 0%, transparent 38%),
+    radial-gradient(circle at 12% 84%, rgba(217, 238, 155, 0.45) 0%, transparent 36%);
+  background-size:
+    36px 36px,
+    36px 36px,
+    36px 36px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-position: -0.5px -0.5px, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+}
+
+/* Tactile cotton paper grain overlay (scrolls with paper for smooth GPU compositing) */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Pure CSS Hero entrance (0ms JS blocking for LCP) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-in-delay {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-in,
+  .animate-hero-in-delay {
+    animation: none;
+  }
+}
+
+/* Custom browser surfaces */
+::selection {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid #1D4ED8;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF6EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D0C8;
+  border-radius: 999px;
+  border: 2px solid #FAF6EE;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1D4ED8;
 }

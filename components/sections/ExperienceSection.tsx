@@ -5,6 +5,7 @@ import {
   SparkleClusterDoodle,
   TapeStripDoodle,
 } from "@/components/ui/Doodles";
+import PhotoGallery from "@/components/ui/PhotoGallery";
 import { profile } from "@/data/profile";
 
 export default function ExperienceSection() {
@@ -58,6 +59,9 @@ export default function ExperienceSection() {
                 <p className="text-xs sm:text-sm text-[#45503B] leading-relaxed mt-2 max-w-[65ch]">
                   {item.summary}
                 </p>
+                {item.photos && item.photos.length > 0 && (
+                  <PhotoGallery photos={item.photos} />
+                )}
                 {item.link && (
                   <a
                     href={item.link}

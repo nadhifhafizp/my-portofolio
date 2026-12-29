@@ -11,12 +11,19 @@ export interface ServiceItem {
   targetHref: "#web-work" | "#video-work";
 }
 
+export interface ExperiencePhoto {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+}
+
 export interface ExperienceItem {
   period: string;
   role: string;
   organization: string;
   summary: string;
   link?: string;
+  photos?: ExperiencePhoto[];
 }
 
 export interface SocialLink {
@@ -96,6 +103,30 @@ export const profile = {
     },
   ] satisfies ServiceItem[],
   experience: [
+    {
+      period: "2026 (2.5 Months)",
+      role: "Statistical Partner & Field Enumerator (Sensus Ekonomi 2026)",
+      organization: "Statistics Indonesia (Badan Pusat Statistik / BPS)",
+      summary:
+        "Partnered with BPS as a field enumerator (Petugas Pencacah Lapangan) for the 2026 Economic Census over 2.5 months, conducting on-site business interviews, structured data verification, and accurate field reporting.",
+      photos: [
+        {
+          src: "/images/experience/bps-se2026-1.jpg",
+          alt: "On-site Economic Census 2026 interview with respondent and BPS team",
+          objectPosition: "50% 50%",
+        },
+        {
+          src: "/images/experience/bps-se2026-2.jpg",
+          alt: "Field enumeration duty wearing official Petugas Sensus Ekonomi vest",
+          objectPosition: "50% 55%",
+        },
+        {
+          src: "/images/experience/bps-se2026-3.jpg",
+          alt: "Official BPS Sensus Ekonomi 2026 field partner uniform",
+          objectPosition: "50% 60%",
+        },
+      ],
+    },
     {
       period: "2024",
       role: "Fullstack Golang & AI Cohort",

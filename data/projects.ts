@@ -9,11 +9,44 @@ export interface Project {
   category: "Web" | "Video";
   categoryLabel: string;
   accent: "lime" | "blush" | "sky" | "lilac";
-  link: string;
+  link?: string;
   image: string;
 }
 
 export const projects: Project[] = [
+  {
+    id: 8,
+    title: "Workshop Daisha",
+    subtitle: "PT Bridgestone Tire Indonesia",
+    description:
+      "Enterprise PWA for factory workshop and daisha fleet operations, unifying KPI analytics, unit repairs, preventive maintenance (PM), section requests, spare parts inventory, and role-based user access.",
+    objective:
+      "Centralize daily factory workshop monitoring and fleet maintenance workflows into a single installable dashboard accessible to maintenance admins and operators.",
+    solution:
+      "Built a modular 6-domain Progressive Web App covering KPI tracking, repair queues, scheduled PM pick-ups, modification requests, warehouse stock mutations, and RBAC account management.",
+    techStack: ["Next.js", "Tailwind CSS", "PWA", "RBAC"],
+    category: "Web",
+    categoryLabel: "Enterprise PWA",
+    accent: "blush",
+    image: "/images/projects/dashboard-kpi-bridgestone.jpeg",
+  },
+  {
+    id: 9,
+    title: "TembusASN",
+    subtitle: "CPNS 2026 CAT Exam Prep Platform",
+    description:
+      "Focused CPNS 2026 preparation platform featuring 14 SKD pillars, 15 SKB formations, automated HOTS drills (including visual Raven 3x3 matrices), 110-question CAT simulations, and national rankings.",
+    objective:
+      "Help CPNS candidates practice under realistic 100-minute CAT exam conditions aligned with KepmenPANRB No. 674/2026 while getting instant HOTS feedback.",
+    solution:
+      "Built an interactive drill and tryout platform with live TIU matrix previews, timed 110-question scoring (up to 550 max score), real-time activity tracking, and national leaderboards.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Interactive CAT"],
+    category: "Web",
+    categoryLabel: "EdTech Web App",
+    accent: "sky",
+    link: "https://tembusasn.vercel.app/",
+    image: "/images/projects/tembus-asn.png",
+  },
   {
     id: 1,
     title: "Anti-Neck AR",
@@ -64,6 +97,23 @@ export const projects: Project[] = [
     accent: "sky",
     link: "https://gridify-one.vercel.app/",
     image: "/images/projects/gridify.jpeg",
+  },
+  {
+    id: 7,
+    title: "Snaporia Booth",
+    subtitle: "Online Korean-Style Photobooth",
+    description:
+      "Browser-based aesthetic photobooth featuring 80+ viral frames, real-time camera filters, sound effects, and instant HD photostrip PNG & motion GIF downloads.",
+    objective:
+      "Deliver a fun, zero-signup photobooth experience directly in the browser without requiring server uploads or native app installs.",
+    solution:
+      "Engineered 100% client-side camera capture, live filter preview, frame compositing, and instant PNG/animated GIF rendering right on the device.",
+    techStack: ["Next.js", "Tailwind CSS", "Canvas API", "WebRTC"],
+    category: "Web",
+    categoryLabel: "Interactive Web App",
+    accent: "lilac",
+    link: "https://snaporia-photobooth.vercel.app/",
+    image: "/images/projects/snaporia.jpeg",
   },
   {
     id: 4,

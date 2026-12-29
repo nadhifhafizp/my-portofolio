@@ -5,7 +5,6 @@ import {
   FaInstagram,
   FaLinkedinIn,
 } from "react-icons/fa";
-import CopyEmailButton from "@/components/ui/CopyEmailButton";
 import {
   CurlyArrowRightDoodle,
   FooterUnderline,
@@ -80,11 +79,6 @@ export default function FooterSection() {
                   <span>Get In Touch</span>
                   <FaArrowRight size={12} className="-rotate-45" />
                 </a>
-
-                <CopyEmailButton
-                  email={profile.email}
-                  fallbackUrl={profile.gmailComposeUrl}
-                />
               </div>
 
               <div className="flex items-center gap-3">
